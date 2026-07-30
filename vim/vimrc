@@ -37,7 +37,7 @@ if $VIM_ENABLERC != "0" || $VIM_ENABLERC == ""
     autocmd InsertLeave,WinEnter * setlocal foldmethod=indent
     autocmd InsertEnter,WinLeave * setlocal foldmethod=manual
 
-    if $VIM_ENABLEPLUG != "0" || $VIM_ENABLEPLUG == ""
+    if $VIM_ENABLEPLUG == "1"
         call plug#begin()
 
         Plug 'Chiel92/vim-autoformat'

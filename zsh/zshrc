@@ -142,13 +142,12 @@ export PTPYTHON_CONFIG_HOME=$HOME/.config/ptpython
 
 # set and unset proxy
 function set_proxy() {
-    PORT=${1:-8001}
+    PORT=${1:-10808}
     export http_proxy="http://127.0.0.1:$PORT"
     export HTTP_PROXY="http://127.0.0.1:$PORT"
 
     export https_proxy="http://127.0.0.1:$PORT"
     export HTTPS_PROXY="http://127.0.0.1:$PORT"
-
 }
 
 function unset_proxy() {
@@ -157,7 +156,6 @@ function unset_proxy() {
 
     unset https_proxy
     unset HTTPS_PROXY
-
 }
 
 alias unset_remote_proxy="\

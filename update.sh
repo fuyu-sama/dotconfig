@@ -27,6 +27,8 @@ ln -f $DIR/vim/lintr $HOME/.lintr
 ln -f $DIR/vim/tasks.ini $HOME/.vim/tasks.ini
 [ -d $HOME/.vim/UltiSnips ] && rm $HOME/.vim/UltiSnips
 ln -f -s $DIR/vim/UltiSnips $HOME/.vim/UltiSnips
+
+ln -f -s $DIR/nvim $HOME/.config/nvim
 # zsh
 ln -f $DIR/zsh/zshrc $HOME/.zshrc
 ln -f $DIR/zsh/p10k.zsh $HOME/.p10k.zsh

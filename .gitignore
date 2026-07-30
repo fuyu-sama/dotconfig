@@ -1,2 +1,4 @@
 Downloads/
 *.swp
+nvim/lua/config/secret.lua
+.DS_Store

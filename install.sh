@@ -4,7 +4,8 @@ if [ ! -d Downloads ]
 then
     mkdir Downloads
 fi
-dist=`awk -F= '$1=="ID" { print $2 ;}' /etc/os-release`
+dist="$( [ "$(uname)" = "Darwin" ] && echo "macOS" || { . /etc/os-release 2>/dev/null && echo "$ID" || echo "unknown"; } )"
+echo "OS detected: $dist"
 
 if [[ $dist == "debian" ]] || [[ $dist == "ubuntu" ]]; then
     sudo apt update
@@ -13,73 +14,34 @@ if [[ $dist == "debian" ]] || [[ $dist == "ubuntu" ]]; then
         curl llvm libncursesw5-dev xz-utils tk-dev libxml2-dev libxmlsec1-dev \
         libffi-dev liblzma-dev libncurses5-dev libgtk2.0-dev libatk1.0-dev \
         libcairo2-dev libx11-dev libxpm-dev libxt-dev ruby-dev lua5.1 \
-        liblua5.1-dev libperl-dev
+        liblua5.1-dev libperl-dev neovim
 elif [[ $dist == '"opensuse-leap"' ]]; then
     sudo zypper install -y zsh make cmake gcc-c++ gcc9 gcc9-c++ neofetch htop \
         ncdu automake bzip2 libbz2-devel xz xz-devel openssl-devel ncurses-devel \
-        readline-devel zlib-devel tk-devel libffi-devel sqlite3-devel libevent-devel
-    export CC=/usr/bin/gcc-9
-    export CXX=/usr/bin/g++-9
-    # tmux
-    git clone https://github.com/tmux/tmux.git Downloads/tmux
-    cd Downloads/tmux
-    ./configure
-    make && sudo make install
-    cd -
+        readline-devel zlib-devel tk-devel libffi-devel sqlite3-devel libevent-devel \
+        neovim tmux
 elif [[ $dist == '"opensuse-tumbleweed"' ]]; then
     sudo zypper install -y zsh make cmake neofetch tmux htop ncdu gcc gcc-c++ \
         automake bzip2 libbz2-devel xz xz-devel openssl-devel ncurses-devel \
-        readline-devel zlib-devel tk-devel libffi-devel sqlite3-devel libevent-devel
+        readline-devel zlib-devel tk-devel libffi-devel sqlite3-devel libevent-devel \
+        neovim asdf
 elif [[ $dist == "arch" ]]; then
     sudo pacman -Sy --needed zsh tmux make cmake neofetch htop ncdu base-devel \
-        openssl zlib xz nnn python-pip
+        openssl zlib xz nnn python-pip neovim
+elif [[ $dist == "macOS" ]]; then
+    export HOMEBREW_BREW_GIT_REMOTE="https://mirrors.ustc.edu.cn/brew.git"
+    export HOMEBREW_CORE_GIT_REMOTE="https://mirrors.ustc.edu.cn/homebrew-core.git"
+    export HOMEBREW_BOTTLE_DOMAIN="https://mirrors.ustc.edu.cn/homebrew-bottles"
+    export HOMEBREW_API_DOMAIN="https://mirrors.ustc.edu.cn/homebrew-bottles/api"
+    [ ! -f "/opt/homebrew/bin/brew" ] && [ ! -f "/usr/local/bin/brew" ] && [ ! -f "/home/linuxbrew/.linuxbrew/bin/brew" ] && /bin/bash -c "$(curl -fsSL https://mirrors.ustc.edu.cn/misc/brew-install.sh)"
+    brew update
+    brew install tmux neofetch htop neovim asdf
 fi
 
 # ohmyzsh
-touch $HOME/.user_path
-sh zsh/install-ohmyzsh.sh
+touch $HOME/.zprofile
+[ ! -d "$HOME/.oh-my-zsh" ] && (sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended || sh -c "$(curl -fsSL https://gitee.com/mirrors/oh-my-zsh/raw/master/tools/install.sh)" "" --unattended)
 git clone https://github.com/zsh-users/zsh-syntax-highlighting.git ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-syntax-highlighting
 git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-autosuggestions
 git clone --depth=1 https://github.com/romkatv/powerlevel10k.git ${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/themes/powerlevel10k
 ./update.sh
-
-# pyenv
-git clone https://github.com/pyenv/pyenv.git $HOME/.pyenv
-source $HOME/.zprofile
-export PYTHON_CONFIGURE_OPTS="--enable-shared"
-INSTALL_PY_VERSION_SHORT=3.11
-INSTALL_PY_VERSION=${INSTALL_PY_VERSION_SHORT}.6
-pyenv install ${INSTALL_PY_VERSION}
-pyenv global ${INSTALL_PY_VERSION}
-pip install \
-    ptpython flake8 yapf
-
-# autojump
-git clone https://github.com/wting/autojump.git Downloads/autojump
-cd Downloads/autojump
-./install.py
-cd -
-
-# vim
-if ! [[ $dist == "arch" ]]; then
-    export LDFLAGS="-rdynamic"
-    git clone https://github.com/vim/vim.git Downloads/vim
-    cd Downloads/vim
-    ./configure --with-features=huge \
-        --enable-multibyte \
-        --enable-rubyinterp=yes \
-        --enable-python3interp=yes \
-        --with-python-config-dir=$HOME/.pyenv/versions/${INSTALL_PY_VERSION}/lib/python${INSTALL_PY_VERSION_SHORT}/config-${INSTALL_PY_VERSION_SHORT}-x86_64-linux-gnu \
-        --enable-perlinterp=yes \
-        --enable-luainterp=yes \
-        --enable-cscope \
-        --prefix=$HOME/.local/prefix/vim/9.1
-    make && make install
-    cd -
-fi
-
-git clone https://github.com/junegunn/vim-plug.git Downloads/vim-plug
-[ ! -d $HOME/.vim/autoload ] && mkdir $HOME/.vim/autoload
-cp Downloads/vim-plug/plug.vim $HOME/.vim/autoload
-vim +PlugInstall +qall
-python $HOME/.vim/plugged/YouCompleteMe/install.py
