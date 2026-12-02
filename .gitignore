@@ -2,3 +2,12 @@ Downloads/
 *.swp
 nvim/lua/config/secret.lua
 .DS_Store
+
+# pi: never commit secrets / local model config / runtime data
+pi/auth.json
+pi/web-search.json
+pi/models.json
+pi/models-store.json
+pi/sessions/
+pi/missions/
+pi/npm/

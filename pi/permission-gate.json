@@ -1,0 +1,4 @@
+{
+  "enabled": true,
+  "safeDeleteRoots": ["/tmp", "/var/tmp"]
+}

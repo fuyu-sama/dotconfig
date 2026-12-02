@@ -1,0 +1,50 @@
+{
+  "lastChangelogVersion": "1.6.0",
+  "defaultProvider": "deepseek",
+  "defaultModel": "deepseek-flash",
+  "packages": [
+    "npm:@narumitw/pi-usage",
+    "npm:pi-subagents",
+    "npm:pi-lens",
+    "npm:@nicknisi/pi-handoff",
+    "npm:@wxk6b1203/pi-init",
+    "npm:pi-context-view",
+    "npm:pi-pubmed",
+    "npm:@narumitw/pi-plan-mode",
+    "npm:pi-web-access",
+    "npm:pi-token-speed"
+  ],
+  "doubleEscapeAction": "tree",
+  "tuiMode": "regular",
+  "theme": "system",
+  "tokenSpeed": {
+    "icon": "⚡",
+    "prefix": "TPS",
+    "display": "tps",
+    "countStrategy": "estimate",
+    "useProviderTokens": true,
+    "slidingWindow": 1000,
+    "updateInterval": 250,
+    "endTpsBehavior": "average",
+    "thresholds": {
+      "slow": 0,
+      "medium": 15,
+      "fast": 30,
+      "blazing": 45
+    }
+  },
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:@narumitw/pi-usage\",\"scope\":\"user\"}": "0.70.0",
+    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.90.0",
+    "{\"source\":\"npm:pi-lens\",\"scope\":\"user\"}": "4.5.2",
+    "{\"source\":\"npm:@nicknisi/pi-handoff\",\"scope\":\"user\"}": "0.2.0",
+    "{\"source\":\"npm:pi-context-view\",\"scope\":\"user\"}": "0.8.4",
+    "{\"source\":\"npm:@narumitw/pi-plan-mode\",\"scope\":\"user\"}": "0.62.0",
+    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0"
+  },
+  "subagents": {
+    "defaultSubagentOnlyExtensions": [
+      "/home/prayer/.pi/agent/extensions/permission-gate.ts"
+    ]
+  }
+}
